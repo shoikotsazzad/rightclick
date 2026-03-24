@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:leftclick.ai)",
+      "Bash(npx create-vite@latest . --template react)",
+      "Bash(npm init:*)",
+      "Bash(npx puppeteer:*)",
+      "Bash(node -e \"require\\(''puppeteer''\\)\")",
+      "Bash(node -e \"require\\(''''puppeteer''''\\)\")",
+      "Bash(node screenshot.mjs)",
+      "Bash(ls /tmp/rc_slice_*.png)",
+      "Read(//Users/shoikotsazzad/Documents/**)",
+      "Bash(grep -o \"padding.*8rem\\\\|py-32\\\\|md.*py\" dist/assets/*.css)",
+      "Bash(pkill -f \"vite\")",
+      "Bash(curl -s http://localhost:5173)",
+      "Bash(node -e \":*)",
+      "WebFetch(domain:zuqushoe.netlify.app)",
+      "WebFetch(domain:thehazle.netlify.app)",
+      "WebFetch(domain:catcaferestuarent.netlify.app)",
+      "WebFetch(domain:nuraniye.netlify.app)",
+      "WebFetch(domain:tanvirrahmanphotography.netlify.app)",
+      "Bash(curl -s https://nuraniye.netlify.app/)"
+    ]
+  }
+}
