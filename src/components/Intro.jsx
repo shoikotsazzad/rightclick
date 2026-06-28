@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 
 function SectionLabel({ text }) {
   return (
@@ -30,12 +31,12 @@ export default function Intro() {
             RightClick is a boutique web and AI agency that partners with ambitious businesses to design, build, and deploy digital products that actually move the needle — from launch-ready landing pages to fully automated AI workflows.
           </p>
 
-          <a
-            href="#contact"
+          <Link
+            to="/contact"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/[0.12] bg-white/[0.04] text-white/80 text-sm font-medium hover:bg-white/[0.08] hover:border-white/20 hover:text-white transition-all duration-200"
           >
             Get a Free Audit →
-          </a>
+          </Link>
         </motion.div>
 
         {/* Right — team/office photo */}

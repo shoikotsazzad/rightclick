@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 
 // Deterministic beams — golden-angle distribution, no Math.random
 function generateBeams(count) {
@@ -19,7 +20,7 @@ const BEAMS = generateBeams(65)
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex flex-col justify-end overflow-hidden pb-28 pt-20">
+    <section className="relative min-h-[80vh] md:min-h-[85vh] flex flex-col justify-end overflow-hidden pb-24 pt-20">
       {/* ─── Beam background ─── */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {BEAMS.map((beam, i) => (
@@ -65,13 +66,13 @@ export default function Hero() {
           transition={{ duration: 0.55, ease: 'easeOut' }}
           className="mb-7"
         >
-          <a
-            href="#contact"
+          <Link
+            to="/contact"
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/[0.12] bg-white/[0.05] text-white/55 text-sm hover:border-white/25 hover:text-white/80 transition-all"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-white/50 inline-block" />
             Get a Free Audit
-          </a>
+          </Link>
         </motion.div>
 
         {/* Headline — max 2 lines at desktop */}
@@ -91,18 +92,18 @@ export default function Hero() {
           transition={{ duration: 0.55, delay: 0.28, ease: 'easeOut' }}
           className="mt-10 flex items-center gap-6"
         >
-          <a
-            href="#contact"
+          <Link
+            to="/contact"
             className="px-6 py-2.5 rounded-full bg-white text-[#111113] text-sm font-semibold hover:bg-white/90 transition-colors"
           >
             Let's talk →
-          </a>
-          <a
-            href="#case-studies"
+          </Link>
+          <Link
+            to="/work"
             className="text-sm text-white/40 hover:text-white/70 transition-colors"
           >
             View our work ↓
-          </a>
+          </Link>
         </motion.div>
       </div>
     </section>

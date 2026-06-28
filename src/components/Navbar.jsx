@@ -1,22 +1,34 @@
 import { useState, useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 
 const navLinks = [
-  { label: 'Case Studies', href: '#case-studies' },
-  { label: 'Services', href: '#services' },
-  { label: 'Process', href: '#process' },
+  { label: 'Home', href: '/' },
+  { label: 'Work', href: '/work' },
+  { label: 'Services', href: '/services' },
+  { label: 'Process', href: '/process' },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
 ]
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const location = useLocation()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30)
     window.addEventListener('scroll', onScroll)
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  // Close mobile menu on route change
+  useEffect(() => {
+    setMenuOpen(false)
+  }, [location.pathname])
+
+  const isActive = (href) => location.pathname === href
 
   return (
     <motion.nav
@@ -31,7 +43,7 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
         {/* Logo */}
-        <a href="#" className="flex items-center gap-2.5 group">
+        <Link to="/" className="flex items-center gap-2.5 group">
           <img
             src="/logo.png"
             alt="RightClick"
@@ -45,29 +57,33 @@ export default function Navbar() {
           <span className="font-semibold text-[#f0f0f2] text-base tracking-tight">
             RightClick
           </span>
-        </a>
+        </Link>
 
         {/* Desktop links */}
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.label}
-              href={link.href}
-              className="text-xs text-white/45 hover:text-white/85 transition-colors duration-200 tracking-wide"
+              to={link.href}
+              className={`text-xs tracking-wide transition-colors duration-200 ${
+                isActive(link.href)
+                  ? 'text-white/90'
+                  : 'text-white/45 hover:text-white/85'
+              }`}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </div>
 
         {/* CTA */}
         <div className="hidden md:block">
-          <a
-            href="#contact"
+          <Link
+            to="/contact"
             className="px-5 py-2 rounded-full border border-white/[0.12] bg-white/[0.04] text-white/80 text-sm font-medium hover:bg-white/[0.08] hover:border-white/20 hover:text-white transition-all duration-200"
           >
-            Let's talk →
-          </a>
+            Get a Free Audit →
+          </Link>
         </div>
 
         {/* Mobile menu button */}
@@ -92,22 +108,24 @@ export default function Navbar() {
           >
             <div className="flex flex-col gap-4 pt-5">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.label}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="text-white/55 hover:text-white transition-colors text-sm"
+                  to={link.href}
+                  className={`text-sm transition-colors ${
+                    isActive(link.href)
+                      ? 'text-white'
+                      : 'text-white/55 hover:text-white'
+                  }`}
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
-              <a
-                href="#contact"
-                onClick={() => setMenuOpen(false)}
+              <Link
+                to="/contact"
                 className="mt-2 px-5 py-2.5 rounded-full border border-white/[0.12] text-white/80 text-sm font-medium text-center hover:bg-white/[0.06] transition-all"
               >
-                Let's talk →
-              </a>
+                Get a Free Audit →
+              </Link>
             </div>
           </motion.div>
         )}

@@ -69,77 +69,9 @@ Only stop when visually matching the reference or the user says so.
 - Arbitrary values work: `bg-[#0a0a0a]`, `text-white/45`, `w-[600px]`
 - No separate `tailwind.config.js` needed
 
-### Design System (Current)
-```
-Background:   #0a0a0a
-Card bg:      white/3 to white/6
-Border:       white/8 to white/10
-Text primary: white
-Text muted:   white/45 to white/50
-Text dim:     white/25 to white/35
-Accent grad:  purple-600 → blue-600 (135deg)
-Gradient text: #c084fc → #818cf8 → #60a5fa
-Section pad:  py-32 (128px top/bottom)
-Max width:    max-w-7xl mx-auto px-6
-Border radius: rounded-2xl (cards), rounded-full (badges/buttons)
-```
 
-### Section Template
-Every section follows this pattern:
-```jsx
-<section id="section-id" className="py-32 px-6 relative">
-  {/* Optional background glow */}
-  <div className="absolute inset-0 pointer-events-none overflow-hidden">
-    <div className="absolute ... rounded-full bg-purple-600/6 blur-[110px]" />
-  </div>
 
-  <div className="max-w-7xl mx-auto">
-    {/* Centered header */}
-    <div className="flex flex-col items-center text-center mb-16">
-      <div className="inline-flex ... rounded-full border border-white/10 bg-white/5 text-white/50 text-xs mb-5">
-        Badge Label
-      </div>
-      <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-tight">
-        Title <span className="gradient-text">highlight.</span>
-      </h2>
-      <p className="text-white/45 max-w-xl text-lg leading-relaxed">
-        Description text.
-      </p>
-    </div>
 
-    {/* Content grid */}
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-      {/* Cards */}
-    </div>
-  </div>
-</section>
-```
-
-### Section Dividers
-Between every section, add a thin gradient divider:
-```jsx
-<div className="max-w-7xl mx-auto px-6">
-  <div className="h-px bg-gradient-to-r from-transparent via-white/8 to-transparent" />
-</div>
-```
-
-### Animation Pattern
-```jsx
-function Card({ data, index }) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-40px' })
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 20 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ delay: index * 0.08, duration: 0.5 }}
-    >
-      ...
-    </motion.div>
-  )
-}
-```
 
 ---
 
@@ -157,3 +89,4 @@ npm run dev      # Start dev server (http://localhost:5173)
 npm run build    # Build for production — must pass with 0 errors
 npm run preview  # Preview production build
 ```
+When comparing screenshots, be specific about what's wrong (e.g., "heading is 32px but reference shows ~24px", "gap between cards is 16px but should be 24px")
