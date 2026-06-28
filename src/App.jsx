@@ -12,8 +12,8 @@ import ContactPage from './pages/Contact'
 export default function App() {
   return (
     <BrowserRouter>
-      <ScrollToTop />
-      <div className="min-h-screen bg-[#111113]">
+      <div id="app-scroll" className="h-screen overflow-y-auto overflow-x-hidden bg-[#111113]">
+        <ScrollToTop />
         <Navbar />
         <main>
           <Routes>

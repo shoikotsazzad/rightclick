@@ -18,9 +18,11 @@ export default function Navbar() {
   const location = useLocation()
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
+    const container = document.getElementById('app-scroll')
+    if (!container) return
+    const onScroll = () => setScrolled(container.scrollTop > 30)
+    container.addEventListener('scroll', onScroll)
+    return () => container.removeEventListener('scroll', onScroll)
   }, [])
 
   // Close mobile menu on route change

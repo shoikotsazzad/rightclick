@@ -77,20 +77,20 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="md:pt-4"
+          className="md:pt-4 text-center md:text-left"
         >
-          <p className="flex items-center gap-2 text-sm text-white/40 mb-6">
+          <p className="flex items-center justify-center md:justify-start gap-2 text-sm text-white/40 mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-white/40 inline-block" />
             Contact
           </p>
           <h2 className="text-4xl md:text-5xl font-bold text-[#f0f0f2] leading-[1.1] tracking-tight mb-6">
             Ready to grow<br />your business?
           </h2>
-          <p className="text-white/45 text-base leading-relaxed mb-12 max-w-sm">
+          <p className="text-white/45 text-base leading-relaxed mb-12 max-w-sm mx-auto md:mx-0">
             Tell us about your project. We'll review it and come back with a clear plan — no obligations, no fluff.
           </p>
 
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-5 items-center md:items-start">
             {perks.map(({ icon: Icon, label }) => (
               <div key={label} className="flex items-center gap-4">
                 <div className="w-9 h-9 rounded-full border border-white/[0.1] bg-white/[0.04] flex items-center justify-center shrink-0">
