@@ -201,7 +201,7 @@ export default function ProcessPage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="mt-20 border-t border-white/[0.06] pt-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
+          className="mt-20 border-t border-white/[0.06] pt-16 flex flex-col items-center text-center sm:flex-row sm:items-center sm:text-left sm:justify-between gap-6"
         >
           <div>
             <h2 className="text-3xl md:text-4xl font-bold text-[#f0f0f2] tracking-tight mb-2">

@@ -58,13 +58,13 @@ export default function Hero() {
       </div>
 
       {/* ─── Content pinned to bottom ─── */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 w-full text-center md:text-left">
         {/* Badge pill */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: 'easeOut' }}
-          className="mb-7"
+          className="mb-7 flex justify-center md:justify-start"
         >
           <Link
             to="/contact"
@@ -80,7 +80,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="text-[2.8rem] sm:text-[3.5rem] md:text-[4.2rem] lg:text-[5rem] xl:text-[5.5rem] font-bold text-[#f0f0f2] leading-[1.05] tracking-tight max-w-5xl"
+          className="text-[2.8rem] sm:text-[3.5rem] md:text-[4.2rem] lg:text-[5rem] xl:text-[5.5rem] font-bold text-[#f0f0f2] leading-[1.05] tracking-tight max-w-5xl mx-auto md:mx-0"
         >
           The definitive web &amp; AI growth partner for fast-moving businesses.
         </motion.h1>
@@ -90,7 +90,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.28, ease: 'easeOut' }}
-          className="mt-10 flex items-center gap-6"
+          className="mt-10 flex items-center justify-center md:justify-start gap-6"
         >
           <Link
             to="/contact"

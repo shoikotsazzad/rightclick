@@ -85,7 +85,7 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="flex flex-col gap-8"
+            className="flex flex-col gap-8 text-center lg:text-left items-center lg:items-start"
           >
             <p className="text-white/45 text-base leading-relaxed">
               Tell us about your project. We'll review it and come back with a clear plan — no obligations, no fluff.
@@ -109,7 +109,7 @@ export default function ContactPage() {
               {trust.map(({ icon: Icon, label }, i) => (
                 <div
                   key={label}
-                  className={`flex items-center gap-4 px-5 py-4 ${i !== trust.length - 1 ? 'border-b border-white/[0.07]' : ''} hover:bg-white/[0.02] transition-colors`}
+                  className={`flex items-center justify-center lg:justify-start gap-4 px-5 py-4 ${i !== trust.length - 1 ? 'border-b border-white/[0.07]' : ''} hover:bg-white/[0.02] transition-colors`}
                 >
                   <div className="w-8 h-8 rounded-lg border border-white/[0.08] bg-white/[0.03] flex items-center justify-center shrink-0">
                     <Icon size={14} className="text-white/35" />
